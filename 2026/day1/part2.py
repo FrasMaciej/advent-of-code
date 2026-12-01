@@ -1,10 +1,31 @@
 import csv 
 from datetime import datetime
 
+input_d = {}
+k = 3
+
 with open('input.txt') as file:
-    file_content = file.read()
+    for line in file:
+        val = int(line)
+        if val not in input_d:
+            input_d[val] = 1
+        else:
+            input_d[val] = input_d[val] + 1
+
+frequency = [[] for i in range(len(input_d) + 1)]
+for num, cnt in input_d.items():
+    frequency[cnt].append(num)
+
+missing_k = k
+solution = 1
+for i in range(1, k):
+    for num in frequency[i]:
+        solution = solution * num
+        missing_k -= 1
 
 output = open("output2.txt", "a")
 output.write(str(datetime.now()) + ':\n')
-output.write('Result: ' + '' + '\n')
+print(solution)
+output.write('Result: ' + str(solution) + '\n')
 output.close()
+exit()
